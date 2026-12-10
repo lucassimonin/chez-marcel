@@ -56,6 +56,7 @@ class AppFixtures extends Fixture
             'phone' => '04 67 XX XX XX',
             'address' => 'Bord de plage, Palavas-les-Flots',
             'footer_text' => 'Chez Marcel — Palavas-les-Flots',
+            'instagram' => 'https://www.instagram.com/_chezmarcel_/',
             // ID de démo : rend la barre cookies visible dès l'installation.
             // Remplacer par le vrai ID GA4 du client (ou vider pour désactiver).
             'analytics_id' => 'G-DEMO000000',
