@@ -47,4 +47,9 @@
 # Photos sources du client (originaux HEIC + versions préparées) : contenu de
 # travail, pas du code. Les médias publiés vivent dans la bibliothèque du CMS.
 /mitch photo/
+# Documents commerciaux (devis, factures, maquettes, fiches client) : ce sont
+# des pièces de l'agence, elles n'ont rien à faire dans le dépôt du site.
+/Chez Marcel - devis/
+/Chez Marcel - factures/
+/Chez_Marcel_Calendrier_01H00.pdf
 ###< outils locaux ###

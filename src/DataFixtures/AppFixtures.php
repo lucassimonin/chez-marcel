@@ -173,6 +173,61 @@ class AppFixtures extends Fixture
                     ],
                 ],
             ]],
+            ['events', [
+                'anchor' => 'agenda',
+                'title' => "Les fêtes\nChez Marcel",
+                'phone_label' => 'Réservations',
+                'phone' => '06 72 78 51 69',
+                'phone_href' => '+33672785169',
+                'intro' => 'Trois jeudis de jeux animés par Poupy, le déjeuner de Noël, la Saint-Sylvestre et le plateau de fruits de mer du 1er janvier.',
+                'items' => [
+                    [
+                        'date' => '2026-12-10', 'title' => 'Belote',
+                        'meta' => 'Début de la compétition à 20 h 30', 'by' => 'by Poupy',
+                        'badge' => '', 'text' => '',
+                        'menu_title' => '', 'menu_subtitle' => '', 'menu_price' => '', 'menu_courses' => '', 'menu_note' => '',
+                    ],
+                    [
+                        'date' => '2026-12-17', 'title' => 'Grand loto de Noël',
+                        'meta' => 'Début à 20 h 30', 'by' => 'by Poupy',
+                        'badge' => '', 'text' => '',
+                        'menu_title' => '', 'menu_subtitle' => '', 'menu_price' => '', 'menu_courses' => '', 'menu_note' => '',
+                    ],
+                    [
+                        'date' => '2026-12-23', 'title' => 'Blind test de Noël',
+                        'meta' => 'Début à 20 h 00', 'by' => 'by Poupy',
+                        'badge' => '', 'text' => '',
+                        'menu_title' => '', 'menu_subtitle' => '', 'menu_price' => '', 'menu_courses' => '', 'menu_note' => '',
+                    ],
+                    [
+                        'date' => '2026-12-25', 'title' => 'Le jour de Noël',
+                        'meta' => 'Ouverture le midi', 'by' => '', 'badge' => '',
+                        'text' => 'Le restaurant est ouvert à midi, avec un petit plat du jour de Noël.',
+                        'menu_title' => '', 'menu_subtitle' => '', 'menu_price' => '', 'menu_courses' => '', 'menu_note' => '',
+                    ],
+                    [
+                        'date' => '2026-12-31', 'title' => 'Saint-Sylvestre',
+                        'meta' => '19 h 30 — 1 h 00', 'by' => '', 'badge' => 'Réservation obligatoire',
+                        'text' => 'Repas dynamisé par le DJ Mikisan, ambiance chill et cosy en début de soirée.',
+                        'menu_title' => 'Menu du Nouvel An',
+                        'menu_subtitle' => 'Préparé par le chef Maxence et son équipe',
+                        'menu_price' => '70 €',
+                        'menu_courses' => "Coupe de soupe de champagne\n"
+                            ."Mise en bouche | Pâté en croûte au foie gras ; Verrine de saumon fumé ; Crevette et sa crème d'avocat\n"
+                            .'Entrée | Saint-Jacques à la plancha, fondue de poireaux'."\n"
+                            .'Plat | Filet de bœuf façon Rossini ; Millefeuille de pommes de terre, poêlée de champignons forestiers'."\n"
+                            ."Assiette de fromages\n"
+                            .'Dessert | Financier aux amandes, glace au nougat ; Sauce chocolat au Grand Marnier, fruits frais',
+                        'menu_note' => 'Vins à partir de 20 € la bouteille, champagne à partir de 50 €.',
+                    ],
+                    [
+                        'date' => '2027-01-01', 'title' => 'Repas plateau de fruits de mer',
+                        'meta' => '', 'by' => '', 'badge' => '', 'text' => '',
+                        'menu_title' => '', 'menu_subtitle' => '', 'menu_price' => '', 'menu_courses' => '', 'menu_note' => '',
+                    ],
+                ],
+                'foot_note' => 'Pour privatiser la salle ou la terrasse, <a href="#contact" class="underline underline-offset-2">écrivez-nous</a>.',
+            ]],
             ['gallery', [
                 'anchor' => 'galerie',
                 'kicker' => 'Galerie',
