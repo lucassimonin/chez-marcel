@@ -179,7 +179,7 @@ class AppFixtures extends Fixture
                 'phone_label' => 'Réservations',
                 'phone' => '06 72 78 51 69',
                 'phone_href' => '+33672785169',
-                'intro' => 'Trois jeudis de jeux animés par Poupy, le déjeuner de Noël, la Saint-Sylvestre et le plateau de fruits de mer du 1er janvier.',
+                'intro' => 'Soirées à thème, jeux et grandes tablées : les dates à venir au bord du port.',
                 'items' => [
                     [
                         'date' => '2026-12-10', 'title' => 'Belote',
@@ -226,7 +226,10 @@ class AppFixtures extends Fixture
                         'menu_title' => '', 'menu_subtitle' => '', 'menu_price' => '', 'menu_courses' => '', 'menu_note' => '',
                     ],
                 ],
-                'foot_note' => 'Pour privatiser la salle ou la terrasse, <a href="#contact" class="underline underline-offset-2">écrivez-nous</a>.',
+                'empty_text' => "Pas de date annoncée pour l'instant.\nLes prochaines soirées sont publiées ici ou sur Instagram.",
+                'empty_link_label' => 'Suivre Chez Marcel',
+                'empty_link_url' => 'https://www.instagram.com/_chezmarcel_/',
+                'foot_note' => 'Pour privatiser la salle ou la terrasse, <a href="tel:+33672785169" class="underline underline-offset-2">contactez-nous</a>.',
             ]],
             ['gallery', [
                 'anchor' => 'galerie',

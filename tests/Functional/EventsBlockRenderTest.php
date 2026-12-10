@@ -126,4 +126,91 @@ class EventsBlockRenderTest extends KernelTestCase
 
         $this->assertStringContainsString('id="agenda"', $html);
     }
+
+    public function testFallbackMessageReplacesTheListWhenNothingIsLeft(): void
+    {
+        $html = $this->render(
+            [['date' => $this->dans(-1), 'title' => 'Soirée passée']],
+            ['empty_text' => 'Les prochaines dates arrivent.'],
+        );
+
+        $this->assertStringContainsString('Les prochaines dates arrivent.', $html);
+        $this->assertStringContainsString('id="agenda"', $html, 'La section doit rester en place, avec son ancre.');
+        $this->assertStringNotContainsString('Soirée passée', $html);
+    }
+
+    public function testFallbackMessageIsShownWithoutAnyEventAtAll(): void
+    {
+        $html = $this->render([], ['empty_text' => 'Les prochaines dates arrivent.']);
+
+        $this->assertStringContainsString('Les prochaines dates arrivent.', $html);
+    }
+
+    public function testIntroIsHiddenBehindTheFallbackMessage(): void
+    {
+        $html = $this->render([], [
+            'intro' => 'Les dates à venir au bord du port.',
+            'empty_text' => 'Les prochaines dates arrivent.',
+        ]);
+
+        $this->assertStringContainsString('Les prochaines dates arrivent.', $html);
+        $this->assertStringNotContainsString(
+            'Les dates à venir au bord du port.',
+            $html,
+            'L\'introduction annonce des dates : elle ne doit pas côtoyer le message qui dit qu\'il n\'y en a plus.',
+        );
+    }
+
+    public function testFallbackMessageIsIgnoredWhileDatesRemain(): void
+    {
+        $html = $this->render(
+            [['date' => $this->dans(5), 'title' => 'Grand loto']],
+            ['empty_text' => 'Les prochaines dates arrivent.'],
+        );
+
+        $this->assertStringContainsString('Grand loto', $html);
+        $this->assertStringNotContainsString('Les prochaines dates arrivent.', $html);
+    }
+
+    public function testFallbackLinkNeedsBothLabelAndUrl(): void
+    {
+        $avec = $this->render([], [
+            'empty_text' => 'Les prochaines dates arrivent.',
+            'empty_link_label' => 'Suivre sur Instagram',
+            'empty_link_url' => 'https://www.instagram.com/exemple/',
+        ]);
+
+        $this->assertStringContainsString('href="https://www.instagram.com/exemple/"', $avec);
+        $this->assertStringContainsString('Suivre sur Instagram', $avec);
+        $this->assertStringContainsString('target="_blank"', $avec);
+
+        $sansUrl = $this->render([], [
+            'empty_text' => 'Les prochaines dates arrivent.',
+            'empty_link_label' => 'Suivre sur Instagram',
+        ]);
+
+        $this->assertStringNotContainsString('Suivre sur Instagram', $sansUrl, 'Sans adresse, pas de lien.');
+    }
+
+    public function testInternalFallbackLinkDoesNotOpenANewTab(): void
+    {
+        $html = $this->render([], [
+            'empty_text' => 'Les prochaines dates arrivent.',
+            'empty_link_label' => 'Nous écrire',
+            'empty_link_url' => '#contact',
+        ]);
+
+        $this->assertStringContainsString('href="#contact"', $html);
+        $this->assertStringNotContainsString('target="_blank"', $html);
+    }
+
+    public function testFootNoteIsKeptWhenThereIsNoDateLeft(): void
+    {
+        $html = $this->render([], [
+            'empty_text' => 'Les prochaines dates arrivent.',
+            'foot_note' => 'Pour privatiser la salle, écrivez-nous.',
+        ]);
+
+        $this->assertStringContainsString('Pour privatiser la salle, écrivez-nous.', $html);
+    }
 }

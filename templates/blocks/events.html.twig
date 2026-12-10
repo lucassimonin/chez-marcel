@@ -1,7 +1,8 @@
 {# Agenda des événements.
-   Les dates passées sont écartées et la section ne s'affiche pas du tout
-   s'il ne reste rien à annoncer. L'ordre est celui de l'administration
-   (glisser-déposer), on ne retrie pas. #}
+   Les dates passées sont écartées. Quand il ne reste plus rien, la section
+   affiche le message de repli (« les prochaines dates arrivent »), ou se
+   masque entièrement si ce message est vide. L'ordre est celui de
+   l'administration (glisser-déposer), on ne retrie pas. #}
 
 {% set aujourdhui = "now"|date('Y-m-d') %}
 {% set evenements = [] %}
@@ -11,7 +12,9 @@
     {% endif %}
 {% endfor %}
 
-{% if evenements|length > 0 %}
+{% set message_vide = evenements|length == 0 ? data.empty_text|default('') : '' %}
+
+{% if evenements|length > 0 or message_vide is not empty %}
     {% set mois = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'] %}
     {% set jours = ['Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.', 'Dim.'] %}
 
@@ -34,8 +37,27 @@
                 {% endif %}
             </div>
 
-            {% if data.intro|default('') %}
+            {# L'introduction annonce les dates à venir : elle n'a plus de sens
+               quand le message de repli dit justement qu'il n'y en a plus. #}
+            {% if data.intro|default('') and not message_vide %}
                 <p class="reveal mt-5 max-w-[60ch] text-[15px] leading-relaxed text-ink/60">{{ data.intro }}</p>
+            {% endif %}
+
+            {% if message_vide %}
+                {# Plus aucune date à venir : on garde la section vivante plutôt que
+                   de la faire disparaître sans explication. #}
+                <div class="reveal py-10">
+                    <p class="max-w-[46ch] font-display text-[23px] leading-snug text-forest">{{ message_vide|nl2br }}</p>
+
+                    {% if data.empty_link_label|default('') and data.empty_link_url|default('') %}
+                        <a href="{{ data.empty_link_url }}"
+                           {% if data.empty_link_url starts with 'http' %}target="_blank" rel="noopener"{% endif %}
+                           class="mt-6 inline-flex items-center gap-2.5 border-b border-earth/40 pb-1 font-label text-[11.5px] uppercase tracking-[0.2em] text-earth transition hover:border-earth">
+                            {{ data.empty_link_label }}
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    {% endif %}
+                </div>
             {% endif %}
 
             {% for item in evenements %}

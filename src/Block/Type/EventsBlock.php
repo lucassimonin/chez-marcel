@@ -23,7 +23,7 @@ class EventsBlock extends AbstractBlockType
 
     public function getDescription(): string
     {
-        return 'Liste de dates à venir, chacune pouvant porter son menu. Les dates passées disparaissent toutes seules et la section se masque quand il ne reste rien.';
+        return 'Liste de dates à venir, chacune pouvant porter son menu. Les dates passées disparaissent toutes seules ; quand il ne reste rien, la section affiche le message de repli, ou se masque si ce message est vide.';
     }
 
     public function buildForm(FormBuilderInterface $builder): void
@@ -34,10 +34,11 @@ class EventsBlock extends AbstractBlockType
                 'required' => false,
                 'help' => 'Ex: agenda → lien #agenda dans la navigation',
             ])
-            ->add('title', TextType::class, [
+            ->add('title', TextareaType::class, [
                 'label' => 'Titre',
                 'required' => false,
-                'help' => 'Un retour à la ligne est autorisé : « Les fêtes\\nChez Marcel »',
+                'attr' => ['rows' => 2],
+                'help' => 'Un retour à la ligne coupe le titre en deux lignes.',
             ])
             ->add('phone_label', TextType::class, [
                 'label' => 'Libellé au-dessus du téléphone',
@@ -67,11 +68,27 @@ class EventsBlock extends AbstractBlockType
                 'prototype' => true,
                 'required' => false,
             ])
+            ->add('empty_text', TextareaType::class, [
+                'label' => 'Message quand il n\'y a plus de date',
+                'required' => false,
+                'attr' => ['rows' => 2],
+                'help' => 'Affiché à la place de la liste une fois toutes les dates passées. Laissez vide pour que la section disparaisse complètement.',
+            ])
+            ->add('empty_link_label', TextType::class, [
+                'label' => 'Libellé du lien de repli',
+                'required' => false,
+                'help' => 'Ex: Suivre Chez Marcel sur Instagram',
+            ])
+            ->add('empty_link_url', TextType::class, [
+                'label' => 'Adresse du lien de repli',
+                'required' => false,
+                'help' => 'Ex: https://www.instagram.com/chezmarcelpalavas/ — le lien n\'apparaît que si le libellé et l\'adresse sont tous les deux remplis.',
+            ])
             ->add('foot_note', TextareaType::class, [
                 'label' => 'Note en bas de section',
                 'required' => false,
                 'attr' => ['rows' => 2],
-                'help' => 'HTML simple autorisé (liens <a>)',
+                'help' => 'HTML simple autorisé (liens <a>). Affichée dans les deux cas, avec ou sans date à venir.',
             ]);
     }
 
@@ -99,6 +116,9 @@ class EventsBlock extends AbstractBlockType
                     'menu_note' => '',
                 ],
             ],
+            'empty_text' => '',
+            'empty_link_label' => '',
+            'empty_link_url' => '',
             'foot_note' => '',
         ];
     }

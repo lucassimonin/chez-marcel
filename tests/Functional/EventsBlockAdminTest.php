@@ -56,6 +56,20 @@ class EventsBlockAdminTest extends DatabaseWebTestCase
         }
     }
 
+    public function testFallbackFieldsAreEditable(): void
+    {
+        $crawler = $this->openHomepageBuilder();
+        $html = $crawler->filter('#blocks-list')->html();
+
+        foreach (['empty_text', 'empty_link_label', 'empty_link_url'] as $champ) {
+            $this->assertMatchesRegularExpression(
+                '/name="block_\d+\['.$champ.'\]"/',
+                $html,
+                sprintf('Le champ « %s » doit être éditable dans le builder.', $champ),
+            );
+        }
+    }
+
     public function testEventsCollectionCanBeExtended(): void
     {
         $crawler = $this->openHomepageBuilder();
